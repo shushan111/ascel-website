@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { siteConfig } from "@/lib/config";
 import { buildMetadata } from "@/lib/seo";
+import { telHref } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { GlobeIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
@@ -43,7 +44,7 @@ export default async function ContactPage({
   const isSet = (value: string) => Boolean(value) && !value.startsWith("[");
   const details = [
     { icon: MailIcon, label: t("emailLabel"), value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
-    { icon: PhoneIcon, label: t("phoneLabel"), value: siteConfig.contact.phone, href: `tel:${siteConfig.contact.phone.replace(/\s/g, "")}` },
+    { icon: PhoneIcon, label: t("phoneLabel"), value: siteConfig.contact.phone, href: telHref(siteConfig.contact.phone) },
   ].filter((detail) => isSet(detail.value));
   const address = [siteConfig.contact.addressLine, siteConfig.contact.addressDetail].filter(isSet);
 

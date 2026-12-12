@@ -21,6 +21,8 @@
     "contactDescription": "Contact the Gyumri Medical Training Center.",
     "privacyTitle": "Privacy Policy | ASCEL",
     "termsTitle": "Terms of Use | ASCEL",
+    "refundTitle": "Refund Policy | ASCEL",
+    "refundDescription": "How and when you can get back a donation made on ascel.am.",
     "notFoundTitle": "Page not found | ASCEL"
   },
   "Nav": {
@@ -52,6 +54,7 @@
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "terms": "Terms",
+    "refund": "Refund Policy",
     "copyright": "Gyumri Medical Training Center (ASCEL). All rights reserved.",
     "social": "Social"
   },
@@ -260,6 +263,8 @@
     "privacyTitle": "Privacy Policy",
     "privacyBody": "This is a preliminary privacy policy. The center will publish a full statement on the data collected through this website, cookies and contact forms after legal review. Until then, please do not send sensitive personal data through the contact form.",
     "termsTitle": "Terms of Use",
+    "refundTitle": "Refund Policy",
+    "refundContactTitle": "Contact us about a refund",
     "termsBody": "This is a preliminary terms of use page. The website is provided for information about the center and its programs. External program websites are governed by their own terms. Full legal terms will replace this preliminary text after review."
   },
   "NotFound": {
@@ -439,6 +444,7 @@
     "lastName": "Last name",
     "email": "Email",
     "submit": "Donate",
+    "refundPolicy": "Refund Policy",
     "required": "Required",
     "invalidAmount": "Enter an amount greater than zero",
     "invalidEmail": "Enter a valid email address",

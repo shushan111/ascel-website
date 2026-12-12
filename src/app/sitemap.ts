@@ -15,6 +15,7 @@ const staticPaths = [
   "/news",
   "/donate",
   "/contact",
+  "/refund-policy",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

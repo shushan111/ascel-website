@@ -282,7 +282,13 @@ export function DonationForm({
         </Notice>
       ) : null}
 
-      <p className="mt-5 border-t border-line pt-5 text-center">
+      <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-line pt-5 text-center">
+        <Link
+          href="/refund-policy"
+          className="text-[0.9375rem] text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+        >
+          {t("refundPolicy")}
+        </Link>
         <Link
           href="/contact"
           className="text-[0.9375rem] text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"

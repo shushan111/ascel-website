@@ -6,8 +6,8 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   localeDefault: "en" as const,
   contact: {
-    email: "[Content to be provided]",
-    phone: "[Content to be provided]",
+    email: "ascelofficial@gmail.com",
+    phone: "+374 97 121097",
     addressLine: "20-22 Myasnikyan St., Gyumri, Armenia",
     addressDetail: "[Content to be provided]",
     mapEmbedUrl: "",

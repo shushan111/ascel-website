@@ -2,10 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { footerNav, siteConfig } from "@/lib/config";
 import { getProgramHref, getPrograms } from "@/data/programs";
-import { loc } from "@/lib/utils";
+import { loc, telHref } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/logo/Logo";
-import { ExternalIcon, MapPinIcon } from "@/components/ui/icons";
+import { ExternalIcon, MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 import { FooterCta } from "./FooterCta";
 
 const linkClass =
@@ -34,6 +34,20 @@ export async function Footer({ locale }: { locale: string }) {
             <MapPinIcon className="mt-1 text-accent-light" />
             {siteConfig.contact.addressLine}
           </p>
+          <ul className="mt-2">
+            <li>
+              <a href={telHref(siteConfig.contact.phone)} className={linkClass}>
+                <PhoneIcon className="text-accent-light" />
+                {siteConfig.contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${siteConfig.contact.email}`} className={linkClass}>
+                <MailIcon className="text-accent-light" />
+                {siteConfig.contact.email}
+              </a>
+            </li>
+          </ul>
         </div>
 
         <div className="lg:col-span-3 lg:col-start-6 xl:col-span-2">
@@ -87,6 +101,11 @@ export async function Footer({ locale }: { locale: string }) {
             <li>
               <Link href="/terms" className={linkClass}>
                 {t("terms")}
+              </Link>
+            </li>
+            <li>
+              <Link href="/refund-policy" className={linkClass}>
+                {t("refund")}
               </Link>
             </li>
           </ul>
