@@ -6,8 +6,8 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   localeDefault: "en" as const,
   contact: {
-    email: "[Content to be provided]",
-    phone: "[Content to be provided]",
+    email: "ascelofficial@gmail.com",
+    phone: "+374 97 121097",
     addressLine: "20-22 Myasnikyan St., Gyumri, Armenia",
     addressDetail: "[Content to be provided]",
     mapEmbedUrl: "",
@@ -32,25 +32,26 @@ export const donationConfig = {
   providerName: process.env.NEXT_PUBLIC_DONATION_PROVIDER ?? "",
 };
 
+// The path a visitor is offered: who we are (and who founded the center) → the work (programmes, courses)
+// → what the work has led to (the project) → news → contact. Home is the
+// logo; Donate is the separate bronze CTA beside the nav, never a nav link.
+// `shortKey` is the label the desktop row uses where the full one is long.
 export const navItems = [
-  { href: "/", key: "home" },
   { href: "/about", key: "about" },
+  { href: "/founders", key: "founders" },
   { href: "/programs", key: "programs" },
   { href: "/courses", key: "courses" },
-  { href: "/simulation-center", key: "simulation" },
+  { href: "/simulation-center", key: "simulation", shortKey: "simulationShort" },
   { href: "/news", key: "news" },
-  { href: "/donate", key: "donate" },
   { href: "/contact", key: "contact" },
 ] as const;
 
-// Donate is surfaced as a dedicated CTA in the mobile menu, so it is dropped
-// from the link list to avoid showing it twice.
-export const mobileNavItems = navItems.filter((item) => item.href !== "/donate");
-
 export const footerNav = [
   { href: "/about", key: "about" },
+  { href: "/founders", key: "founders" },
   { href: "/programs", key: "programs" },
   { href: "/courses", key: "courses" },
+  { href: "/simulation-center", key: "simulation" },
   { href: "/news", key: "news" },
   { href: "/donate", key: "donate" },
   { href: "/contact", key: "contact" },

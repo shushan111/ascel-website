@@ -5,6 +5,8 @@
     "homeDescription": "A 19th-century monument house at 20-22 Myasnikyan Street, Gyumri is being restored and turned into a medical training center with an operating room, a cadaver lab, study rooms and a library. The project is built on donations.",
     "aboutTitle": "About | Gyumri Medical Training Center",
     "aboutDescription": "Learn about the mission of the medical training center being created in Gyumri, Armenia, for the practical education of doctors.",
+    "foundersTitle": "Our Founders | Gyumri Medical Training Center",
+    "foundersDescription": "The five founders of ASCEL: professionals committed to advancing medical education, surgical training and international collaboration in Armenia.",
     "programsTitle": "Programs | ASCEL",
     "programsDescription": "Active programs of the center: Gyumri Orthopedic School, Damage Control Courses, and a partnership presentation of Eternal Nation Foundation.",
     "coursesTitle": "Courses & Training | ASCEL",
@@ -19,11 +21,14 @@
     "contactDescription": "Contact the Gyumri Medical Training Center.",
     "privacyTitle": "Privacy Policy | ASCEL",
     "termsTitle": "Terms of Use | ASCEL",
+    "refundTitle": "Refund Policy | ASCEL",
+    "refundDescription": "How and when you can get back a donation made on ascel.am.",
     "notFoundTitle": "Page not found | ASCEL"
   },
   "Nav": {
     "home": "Home",
     "about": "About",
+    "founders": "Founders",
     "programs": "Programs",
     "courses": "Courses",
     "simulation": "Medical Training Center",
@@ -34,7 +39,10 @@
     "closeMenu": "Close menu",
     "mainNav": "Main",
     "skip": "Skip to content",
-    "language": "Language"
+    "language": "Language",
+    "breadcrumb": "Breadcrumb",
+    "onThisPage": "On this page",
+    "simulationShort": "The project"
   },
   "Header": {
     "donate": "Donate"
@@ -46,6 +54,7 @@
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "terms": "Terms",
+    "refund": "Refund Policy",
     "copyright": "Gyumri Medical Training Center (ASCEL). All rights reserved.",
     "social": "Social"
   },
@@ -63,9 +72,23 @@
     "register": "Register",
     "registrationPending": "Registration details to be provided",
     "viewEvent": "View Event",
-    "placeholderMetricsNote": "The figures are counted from the published course programmes of Gyumri Orthopedic School and from the 2024–2025 results of the Damage Control Surgery (ACDCS) programme. A “+” means only published data is included in the count.",
     "backToCourses": "Back to courses",
-    "gallery": "Gallery"
+    "gallery": "Gallery",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "openImage": "Open photo ({index}/{total})",
+    "photoViewer": "Photo viewer",
+    "all": "All",
+    "filterByYear": "Filter by year",
+    "moreNews": "More news",
+    "emptyNewsTitle": "No news has been published yet",
+    "emptyNewsBody": "Updates on the project and the courses will appear here.",
+    "emptyCoursesTitle": "No courses to show yet",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This page could not be loaded. Please try again in a moment.",
+    "retry": "Try again",
+    "loading": "Loading…"
   },
   "Intro": {
     "title": "Building the Future of Medical Education",
@@ -75,6 +98,20 @@
   "ProgramsHome": {
     "title": "Active Programs",
     "subtitle": "Education, training, collaboration, and impact through specialized medical initiatives."
+  },
+  "FoundersPage": {
+    "eyebrow": "About us",
+    "title": "Our Founders",
+    "intro": "ASCEL was founded on a shared vision: to advance medical education, practical surgical training and international collaboration in Armenia.",
+    "indexLabel": "List of founders",
+    "readMore": "Read more",
+    "readLess": "Show less",
+    "photoBy": "Photo: {credit}",
+    "empty": "Information about the founders will be published soon.",
+    "nextLabel": "About us",
+    "nextTitle": "The center's mission, history and work",
+    "teaserBody": "The center was founded on the initiative of five professionals. Their biographies are on a page of their own.",
+    "teaserLink": "Meet the founders"
   },
   "FoundersSection": {
     "title": "Founders"
@@ -95,13 +132,18 @@
     "viewAll": "All news"
   },
   "DonateHome": {
-    "title": "This building is being built on donations",
-    "body": "Your support goes to one specific project: restoring the monument at 20-22 Myasnikyan Street and creating a medical training center inside it.",
+    "title": "Your support is creating a new medical training center",
+    "body": "Your support goes toward one clear goal: restoring the monument at 20–22 Myasnikyan Street and creating a modern medical training center there.",
     "bodySecond": "Each of the directions below is a real part of the building, taken from the sketch design.",
     "donateNow": "Donate now",
     "supportPrograms": "See the project",
     "providerPending": "A donation provider has not been connected yet. This page describes where support will go; no payment is processed on this website.",
-    "categoriesTitle": "Where support goes"
+    "categoriesTitle": "What your support goes toward"
+  },
+  "EducationalPartners": {
+    "title": "Educational Partners",
+    "amadea": { "name": "AMADeA — Asociación Médica Amigos De Armenia" },
+    "nih": { "name": "National Institute of Health of Armenia" }
   },
   "PartnersHome": {
     "title": "Our Partners & Collaborators",
@@ -133,7 +175,10 @@
     "timelineItem1Date": "2025",
     "timelineItem1Title": "Public project presentation",
     "timelineItem1Body": "The center was presented as a healthcare education project working towards a medical training center in Gyumri, including as a featured project at AMWC 2025.",
-    "imageAlt": "Academic conversation in a medical education setting"
+    "imageAlt": "Academic conversation in a medical education setting",
+    "historyTitle": "History",
+    "peopleTitle": "The people behind the work",
+    "nextTitle": "What comes next"
   },
   "ProgramsPage": {
     "eyebrow": "Programs",
@@ -143,36 +188,59 @@
     "objectives": "Objectives",
     "activities": "Activities",
     "impact": "Impact",
-    "gallery": "Gallery"
+    "gallery": "Gallery",
+    "whatItDoes": "What it does",
+    "keyFacts": "Key facts",
+    "results": "Results so far"
   },
   "CoursesPage": {
     "eyebrow": "Education",
+    "fallbackAlt": "Illustration for an ASCEL course",
     "title": "Courses & Training",
-    "intro": "Course cards are driven by structured data so listings can later come from a CMS or API. Sample courses are clearly marked.",
+    "intro": "Hands-on courses held in Gyumri for physicians and operating room nurses.",
     "date": "Date",
     "location": "Location",
     "type": "Type",
     "instructor": "Instructor",
     "upcoming": "Upcoming",
     "past": "Past",
-    "programme": "Programme"
+    "programme": "Programme",
+    "completed": "Completed courses",
+    "completedIntro": "Every course below has already been held in Gyumri. Open one to see its programme and photographs.",
+    "photos": "{count} photos",
+    "faculty": "Faculty",
+    "recap": "How the course went",
+    "highlights": "Key topics",
+    "photoBy": "Photo: {credit}",
+    "photosBy": "Photographs: {credit}"
   },
   "NewsPage": {
     "eyebrow": "News",
     "title": "News & Updates",
-    "intro": "Articles are stored as structured records (`slug`, date, category, body) so this section can later connect to a CMS, database, or API."
+    "intro": "Project progress, courses, and announcements from the center."
   },
   "DonatePage": {
     "eyebrow": "Support",
     "title": "Support the Gyumri Medical Training Center",
     "intro": "The monument at 20-22 Myasnikyan Street has a finished design and no construction budget. Your support is what turns the design into a building.",
     "trust": "No donation is processed on this page. Once a payment provider is chosen it will be connected through the site configuration. Until then, please use the contact form to discuss support.",
-    "contactCta": "Contact us about support"
+    "contactCta": "Contact us about support",
+    "howTitle": "How to support",
+    "whoTitle": "Who is behind the project",
+    "trustTitle": "Accountability",
+    "beneficiary": "Beneficiary",
+    "iban": "IBAN",
+    "swift": "SWIFT",
+    "bank": "Bank",
+    "raised": "Raised",
+    "goal": "Goal",
+    "updated": "Updated {date}",
+    "areaUnit": "m²"
   },
   "ContactPage": {
     "eyebrow": "Contact",
     "title": "Get in touch",
-    "intro": "Use the form to reach the center. Email, phone and the detailed address will replace the placeholder fields once provided.",
+    "intro": "Write to us about the project, supporting it, or working together.",
     "name": "Name",
     "email": "Email",
     "phone": "Phone",
@@ -184,8 +252,8 @@
     "phoneLabel": "Phone",
     "locationLabel": "Location",
     "mapTitle": "Map",
-    "mapPending": "An interactive map will be embedded here when a confirmed address is available.",
-    "success": "Thank you. Your message was validated. A form endpoint has not been connected yet, so the message was not forwarded. Please use the published email address when it is provided.",
+    "mapPending": "20-22 Myasnikyan St., Gyumri. A map will be added.",
+    "success": "Thank you. This form does not send messages yet — the connection is still being set up. Please write to us directly by email.",
     "forwarded": "Thank you. Your message has been sent.",
     "error": "Please correct the highlighted fields and try again.",
     "required": "This field is required.",
@@ -195,6 +263,8 @@
     "privacyTitle": "Privacy Policy",
     "privacyBody": "This is a preliminary privacy policy. The center will publish a full statement on the data collected through this website, cookies and contact forms after legal review. Until then, please do not send sensitive personal data through the contact form.",
     "termsTitle": "Terms of Use",
+    "refundTitle": "Refund Policy",
+    "refundContactTitle": "Contact us about a refund",
     "termsBody": "This is a preliminary terms of use page. The website is provided for information about the center and its programs. External program websites are governed by their own terms. Full legal terms will replace this preliminary text after review."
   },
   "NotFound": {
@@ -205,9 +275,9 @@
   "ProjectHero": {
     "eyebrowStage": "Sketch design · 2026",
     "headline": "An abandoned monument in Gyumri becomes a medical training center",
-    "supporting": "The 19th-century house at 20-22 Myasnikyan Street has stood for years with its windows bricked up and its roof collapsing. The project restores it and creates 713.92 m² of teaching space inside and beneath it: an operating room, a cadaver lab, study rooms and a library. Construction depends on donations.",
-    "primaryCta": "Donate to the project",
-    "secondaryCta": "See the whole project",
+    "supportingEmphasis": "With your support, we can bring this project to life and create new opportunities for medical education.",
+    "primaryCta": "Support the construction",
+    "secondaryCta": "See the project",
     "imageAlt": "The restored monument facade seen from Myasnikyan Street, under its new wave roof",
     "credit": "Sketch design by {architects}."
   },
@@ -269,6 +339,145 @@
     "factPlot": "Land parcel",
     "factStage": "Design stage",
     "factArchitects": "Architects",
-    "closing": "The design is ready; what is missing is the money to build. Support of any size goes to a specific piece of work — from a single window to the whole roof."
+    "closing": "The design is ready; what is missing is the money to build. Support of any size goes to a specific piece of work — from a single window to the whole roof.",
+    "interiorAlt": "Inside the monument today",
+    "chapterNow": "Current state",
+    "chapterVision": "Architectural vision",
+    "chapterInside": "What will happen inside",
+    "impactTitle": "The building is for the training",
+    "impactBody": "Since 2019 the courses have been held in Gyumri. The center gives them a permanent home, with an operating room and a cadaver lab.",
+    "seeCourses": "See the courses already held"
+  },
+  "WhyNow": {
+    "eyebrow": "Why now",
+    "title": "Why this building is needed now"
+  },
+  "Proof": {
+    "eyebrow": "What we have already done",
+    "title": "The programme has run since 2019",
+    "subtitle": "The center does not start from zero. The courses already run in Gyumri; the building gives them a permanent home.",
+    "nursesTitle": "Operating room nurses school",
+    "nursesCount": "6",
+    "nursesBody": "Held six times between 2019 and 2026. Surgery is teamwork, and the center trains the whole team, not only the surgeon.",
+    "viewCourses": "See all courses",
+    "sourcesToggle": "How these numbers are counted"
+  },
+  "Building": {
+    "eyebrow": "The building",
+    "title": "What we are restoring",
+    "subtitle": "The 19th-century house at 20-22 Myasnikyan Street. The monument is kept whole, and the additional space the programme needs goes underground.",
+    "nowLabel": "Today",
+    "afterLabel": "As designed",
+    "planLabel": "Site plan",
+    "viewProject": "See the full project"
+  },
+  "Funding": {
+    "eyebrow": "What your support goes toward",
+    "title": "Six directions, in build order",
+    "subtitle": "Each one is a real part of the building, taken from the sketch design. The roof comes first, because without it the rest is pointless.",
+    "amountPending": "Cost being confirmed",
+    "statusPlanned": "Planned",
+    "statusInProgress": "In progress",
+    "statusFunded": "Funded",
+    "supportThis": "Support this"
+  },
+  "Trust": {
+    "eyebrow": "Trust",
+    "title": "Who is accountable for the money",
+    "subtitle": "Legal status, who controls the funds, and how spending is reported.",
+    "pending": "These details will be published once the legal set-up is complete."
+  },
+  "Checkout": {
+    "title": "Donate",
+    "amountLabel": "Amount",
+    "otherAmount": "Other amount",
+    "directionLabel": "Direction",
+    "anyDirection": "Wherever it is needed most",
+    "continue": "Continue",
+    "providerPending": "Online payment is not connected yet. Work with the bank is under way, and this step will work once the account is open.",
+    "bankTitle": "Bank transfer",
+    "bankPending": "Bank details will be published once the account is open.",
+    "contactTitle": "Talk about supporting the project",
+    "contactBody": "For a major gift, a partnership or targeted funding, write to us directly.",
+    "contactCta": "Get in touch"
+  },
+  "Home": {
+    "heroEyebrow": "Gyumri, Armenia · since 2019",
+    "heroImageAlt": "Course participants and faculty with their certificates",
+    "heroHeadline": "Medical Training Center",
+    "heroSupporting": "Since 2019 we have worked with leading international specialists to develop the professional skills of surgeons and operating-room nurses, helping raise the quality of medical education in Armenia. Today we are creating a new center for medical education: restoring a 19th-century historical monument and turning it into a permanent environment for knowledge, shared experience and professional growth.",
+    "heroCtaWork": "Discover our work",
+    "heroCtaSupport": "Support the center",
+    "proofEyebrow": "Our work in numbers",
+    "proofTitle": "The training is already happening",
+    "whatEyebrow": "What we do",
+    "whatTitle": "Active programmes",
+    "workEyebrow": "Proven experience",
+    "workTitle": "What we have already done",
+    "workIntro": "Every photograph here was taken at a course held in Gyumri.",
+    "workListTitle": "Courses held",
+    "nextLine": "Years of training and experience have led to the next step.",
+    "buildingEyebrow": "The next step",
+    "mattersEyebrow": "Why it matters",
+    "mattersTitle": "The building is the means, not the goal",
+    "chainBuilding": "The building",
+    "chainBuildingBody": "A permanent operating room, cadaver lab and study rooms.",
+    "chainTraining": "Training",
+    "chainTrainingBody": "Hands-on courses for surgeons and operating-room nurses.",
+    "chainProfessionals": "Medical professionals",
+    "chainProfessionalsBody": "Doctors and nurses who train where they work.",
+    "chainCare": "Better care",
+    "chainCareBody": "Patients who receive higher-quality care thanks to highly trained medical teams.",
+    "supportEyebrow": "Support",
+    "activityEyebrow": "Activity",
+    "nextCourse": "Next course",
+    "partnerLabel": "Partner",
+    "coursesCount": "{count, plural, one {# course} other {# courses}}",
+    "earlierYears": "Earlier years"
+  },
+  "DonateForm": {
+    "amountTitle": "Donation amount",
+    "amountLabel": "Amount",
+    "currencyLabel": "Currency",
+    "detailsTitle": "Your details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "submit": "Donate",
+    "refundPolicy": "Refund Policy",
+    "required": "Required",
+    "invalidAmount": "Enter an amount greater than zero",
+    "invalidEmail": "Enter a valid email address",
+    "pendingTitle": "Online payment is not connected yet",
+    "pendingBody": "Thank you. Your details have not been sent and no payment was made. Until online donations are connected, please contact us and we will arrange your support.",
+    "intro": "Your support goes to building the medical training center at 20-22 Myasnikyan Street.",
+    "amountPlaceholder": "Amount",
+    "presetsLabel": "Suggested amounts",
+    "minAmount": "The minimum amount is {min} AMD",
+    "showName": "I agree to have my first and last name shown on the website in the list of donors.",
+    "testModeTitle": "Test mode",
+    "testModeBody": "Payments are in test mode: whatever amount you enter, the bank will charge 10 AMD.",
+    "failedTitle": "The payment could not be started",
+    "failedBody": "We could not reach the bank, and nothing was charged to your card. Please try again a little later.",
+    "rateLimitedBody": "There were too many attempts in a short time. Please try again in a few minutes."
+  },
+  "DonateResult": {
+    "metaTitle": "Donation result",
+    "paidTitle": "Thank you, {name}",
+    "paidTitleAnonymous": "Thank you",
+    "paidBody": "Your donation of {amount} AMD has been received. It goes to building the medical training center at 20-22 Myasnikyan St.",
+    "pendingTitle": "The payment is being processed",
+    "pendingBody": "The bank has not confirmed the payment yet. This usually takes a few minutes; you can refresh this page a little later.",
+    "failedTitle": "The payment did not go through",
+    "failedBody": "Nothing was charged to your card. You can try again or get in touch with us.",
+    "cancelledTitle": "The payment was cancelled",
+    "cancelledBody": "This donation was cancelled and the amount returned to the card.",
+    "refundedTitle": "The amount was refunded",
+    "refundedBody": "The amount of this donation was returned to the card, in full or in part.",
+    "notFoundTitle": "Donation not found",
+    "notFoundBody": "We could not find this payment. If your card was charged, please get in touch with us.",
+    "tryAgain": "Try again",
+    "contact": "Contact us",
+    "home": "Home"
   }
 }

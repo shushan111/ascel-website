@@ -1,48 +1,79 @@
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
+import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 
 /**
- * The single opening block for every inner page.
+ * The opening block for every inner page, so each one answers "where am I"
+ * the same way: breadcrumbs, then the title.
  *
- * Replaces the full-bleed ink slab that each page used to repeat: the
- * reference site keeps inner pages light throughout, and a light header is
- * also what makes long pages read calmly. Depth comes from the hairline rule
- * and the tone change, not from a dark band.
+ * - Without an `aside`, the intro sits lower and to the right on desktop — an
+ *   editorial asymmetry rather than a centred banner.
+ * - With an `aside` (a facts panel, a status card), the intro moves under the
+ *   title and the aside takes the right column.
+ *
+ * `meta` is a row above the title (status badges, a date); `actions` sits
+ * under the intro.
  */
-export function PageHeader({
+export async function PageHeader({
+  breadcrumbs,
   eyebrow,
+  meta,
   title,
   intro,
+  actions,
   aside,
   tone = "canvas",
   className,
 }: {
+  breadcrumbs?: Crumb[];
   eyebrow?: string;
+  meta?: React.ReactNode;
   title: string;
   intro?: string;
+  actions?: React.ReactNode;
   aside?: React.ReactNode;
   tone?: "canvas" | "paper";
   className?: string;
 }) {
+  const introBeside = Boolean(intro) && !aside;
+
   return (
     <header
       className={cn(
-        "pt-10 pb-8 md:pt-[2.8rem] md:pb-6",
+        "pb-12 md:pb-16",
+        breadcrumbs ? "pt-4 md:pt-6" : "pt-12 md:pt-20",
         tone === "canvas" ? "bg-canvas" : "bg-paper",
         className,
       )}
     >
-      <Container className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between md:gap-12">
-        <div className="max-w-2xl">
-          {eyebrow ? (
-            <p className="t-eyebrow mb-4 text-accent">{eyebrow}</p>
+      <Container width="wide">
+        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
+        <div
+          className={cn(
+            "grid gap-8 lg:grid-cols-12 lg:gap-10",
+            breadcrumbs && "mt-6 md:mt-10",
+          )}
+        >
+          <div className="lg:col-span-7">
+            {eyebrow ? <p className="t-eyebrow mb-5 text-muted">{eyebrow}</p> : null}
+            {meta ? <div className="mb-5 flex flex-wrap items-center gap-2">{meta}</div> : null}
+            <h1 className="t-display text-balance text-ink">{title}</h1>
+            {intro && !introBeside ? (
+              <p className="t-lead mt-6 max-w-(--measure) text-muted">{intro}</p>
+            ) : null}
+            {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+          </div>
+          {introBeside ? (
+            <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
+              <p className="t-lead text-muted">{intro}</p>
+            </div>
           ) : null}
-          <h1 className="t-display text-balance text-ink">{title}</h1>
-          {intro ? (
-            <p className="t-lead mt-6 max-w-xl text-muted">{intro}</p>
+          {aside ? (
+            <div className="lg:col-span-5 lg:col-start-8 lg:self-end xl:col-span-4 xl:col-start-9">
+              {aside}
+            </div>
           ) : null}
         </div>
-        {aside ? <div className="shrink-0">{aside}</div> : null}
       </Container>
     </header>
   );

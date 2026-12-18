@@ -1,8 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { projectSteps } from "@/data/project";
 import { loc } from "@/lib/utils";
-import { Container } from "@/components/ui/Container";
-import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
 /** The six massing steps, read as the order the work happens in. */
@@ -10,25 +8,18 @@ export async function ProjectSteps({ locale }: { locale: string }) {
   const t = await getTranslations("Steps");
 
   return (
-    <Section tone="mist" space="compact">
-      <Container>
-        <SectionHeader
-          eyebrow={t("eyebrow")}
-          title={t("title")}
-          subtitle={t("subtitle")}
-          className="mb-10 md:mb-12"
-        />
-        <ol className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projectSteps.map((step) => (
-            <li key={step.no} className="border-t border-line-strong pt-4">
-              <p className="t-meta-sm text-accent tabular-nums">{step.no}</p>
-              <p className="mt-2 text-sm leading-6 text-ink">
-                {loc(step.title, locale)}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </Section>
+    <div>
+      <SectionHeader title={t("title")} intro={t("subtitle")} layout="split" as="h3" />
+      <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+        {projectSteps.map((step) => (
+          <li key={step.no} className="card flex items-start gap-4 bg-canvas p-5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong font-display text-[0.875rem] tabular-nums text-accent-ink">
+              {step.no}
+            </span>
+            <span className="pt-1.5 text-[1.03125rem] leading-snug text-ink">{loc(step.title, locale)}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

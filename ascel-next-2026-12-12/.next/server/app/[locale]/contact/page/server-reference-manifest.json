@@ -1,0 +1,16 @@
+{
+  "node": {
+    "609f4332388e3be1fcb0ca1d838ad2abda30d6287f": {
+      "workers": {
+        "app/[locale]/contact/page": {
+          "moduleId": 207572,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "submitContact",
+      "filename": "src/app/[locale]/contact/actions.ts"
+    }
+  },
+  "edge": {}
+}

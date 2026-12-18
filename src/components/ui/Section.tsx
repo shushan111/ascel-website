@@ -1,22 +1,23 @@
 import { cn } from "@/lib/utils";
 
 type SectionTone = "canvas" | "paper" | "mist" | "ink";
-type SectionSpace = "compact" | "default" | "spacious";
+type SectionSpace = "compact" | "default" | "spacious" | "none";
 
 const tones: Record<SectionTone, string> = {
-  // The page's own ground — no border, it simply continues.
+  // The page's own ground.
   canvas: "bg-canvas text-body",
-  // The tinted band: a warm-white panel ruled off from the page above and below.
-  paper: "bg-paper text-body border-y border-line",
-  mist: "bg-mist text-body border-y border-line",
-  ink: "bg-ink text-on-dark",
+  // The tinted band: tone change alone separates it from its neighbours.
+  paper: "bg-paper text-body",
+  mist: "bg-mist text-body",
+  ink: "bg-night text-on-dark",
 };
 
-// One vertical rhythm for the whole site.
+// One vertical rhythm for the whole site, from the --spacing-band tokens.
 const spaces: Record<SectionSpace, string> = {
-  compact: "py-12 md:py-16",
-  default: "py-16 md:py-[4.6rem]",
-  spacious: "py-20 md:py-28",
+  compact: "py-14 md:py-band-compact",
+  default: "py-16 md:py-band",
+  spacious: "py-20 md:py-band-wide",
+  none: "",
 };
 
 export function Section({
@@ -25,15 +26,21 @@ export function Section({
   id,
   tone = "canvas",
   space = "default",
+  labelledBy,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
   tone?: SectionTone;
   space?: SectionSpace;
+  labelledBy?: string;
 }) {
   return (
-    <section id={id} className={cn(spaces[space], tones[tone], className)}>
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={cn(spaces[space], tones[tone], id && "scroll-mt-(--header-h)", className)}
+    >
       {children}
     </section>
   );

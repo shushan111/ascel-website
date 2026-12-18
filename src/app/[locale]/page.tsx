@@ -1,14 +1,14 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
-import { ProjectHero } from "@/components/project/ProjectHero";
-import { Intro } from "@/components/sections/Intro";
-import { SupportSection } from "@/components/sections/SupportSection";
-import { ActivePrograms } from "@/components/sections/ActivePrograms";
-import { CoursesPreview } from "@/components/sections/CoursesPreview";
-import { UpcomingEvents } from "@/components/sections/UpcomingEvents";
-import { NewsPreview } from "@/components/sections/NewsPreview";
+import { HomeHero } from "@/components/home/HomeHero";
+import { WhatWeDo } from "@/components/home/WhatWeDo";
+import { OurWork } from "@/components/home/OurWork";
+import { NextStep } from "@/components/home/NextStep";
+import { WhyItMatters } from "@/components/home/WhyItMatters";
+import { HomeSupport } from "@/components/home/HomeSupport";
+import { Activity } from "@/components/home/Activity";
 import { PartnersSection } from "@/components/sections/PartnersSection";
-import { FoundersSection } from "@/components/sections/FoundersSection";
+import { EducationalPartners } from "@/components/sections/EducationalPartners";
 
 export async function generateMetadata({
   params,
@@ -22,16 +22,17 @@ export async function generateMetadata({
     description: t("homeDescription"),
     path: "/",
     locale,
-    image: "/images/project/facade-after.webp",
+    image: "/images/work/exfix2022-hands-on.webp",
   });
 }
 
 /**
- * The home page makes the project's case in short: what is being built, and
- * then the ask. The detail — the monument's condition, the build sequence,
- * the room-by-room brief, the lab and the renderings — lives on the center
- * page, which the hero links to. Programs, courses and news follow
- * underneath as supporting evidence, not as the headline.
+ * The home page is one story, in the order a donor needs it:
+ * who we are and the proof (hero with its figures) → what we do (the
+ * programmes) → what has been done (photographs, the next course, the
+ * archive) → what that work has led to (the building) → why it matters → what
+ * a gift builds → proof the organisation is alive (news) → partners. The
+ * shared footer band closes with the ask. Each subject appears once.
  */
 export default async function HomePage({
   params,
@@ -43,15 +44,15 @@ export default async function HomePage({
 
   return (
     <>
-      <ProjectHero locale={locale} />
-      <Intro locale={locale} />
-      <SupportSection locale={locale} />
-      <ActivePrograms locale={locale} />
-      <CoursesPreview locale={locale} />
-      <UpcomingEvents locale={locale} />
-      <NewsPreview locale={locale} />
-      <FoundersSection locale={locale} />
+      <HomeHero locale={locale} />
+      <WhatWeDo locale={locale} />
+      <OurWork locale={locale} />
+      <NextStep locale={locale} />
+      <WhyItMatters locale={locale} />
+      <HomeSupport locale={locale} />
+      <Activity locale={locale} />
       <PartnersSection />
+      <EducationalPartners />
     </>
   );
 }

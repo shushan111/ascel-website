@@ -43,4 +43,12 @@ next-env.d.ts
 
 # local build archives
 *.zip
-data/
+# Anchored to the repo root: an unanchored `data/` also matched src/data/,
+# which silently kept project.ts and founders.ts out of version control.
+/data/
+backups/
+presentation/
+
+# Local-only preview files (e.g. event photos awaiting publication rights).
+# Kept outside public/ so a local `next build` can never package them.
+/.preview/

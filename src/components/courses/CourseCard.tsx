@@ -1,10 +1,16 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Course } from "@/types";
 import { loc } from "@/lib/utils";
-import { buttonClassName } from "@/components/ui/buttonStyles";
+import { courseCover, splitGallery } from "@/lib/media";
+import { COURSE_FALLBACK_IMAGE } from "@/lib/courseFallback";
+import { CoverImage } from "@/components/ui/CoverImage";
+import { CalendarIcon, ImageIcon } from "@/components/ui/icons";
 
+/**
+ * A completed course as a piece of evidence: its photograph, its name, its
+ * date and how many photographs its gallery holds. The whole card is the link.
+ */
 export async function CourseCard({
   course,
   locale,
@@ -13,78 +19,36 @@ export async function CourseCard({
   locale: string;
 }) {
   const t = await getTranslations("CoursesPage");
-  const common = await getTranslations("Common");
-
-  const rows = [
-    [t("date"), loc(course.date, locale)],
-    [t("location"), loc(course.location, locale)],
-    [t("instructor"), loc(course.instructor, locale)],
-  ] as const;
-
-  const href = `/courses/${course.slug}`;
+  const title = loc(course.title, locale);
+  const photos = splitGallery(course.gallery).events.length;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper transition-colors duration-300 hover:border-ink">
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="relative block aspect-[16/10] overflow-hidden bg-mist"
-      >
-        <Image
-          src={course.image}
-          alt={loc(course.title, locale)}
-          fill
-          className="object-cover"
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+    <article className="card card-link group flex h-full flex-col overflow-hidden">
+      <div className="media-zoom relative aspect-[3/2] overflow-hidden bg-mist">
+        <CoverImage
+          src={courseCover(course)}
+          alt=""
+          fallbackSrc={COURSE_FALLBACK_IMAGE}
+          fallbackAlt={t("fallbackAlt")}
+          sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
         />
-        {course.isPlaceholder ? (
-          <span className="t-meta-sm absolute left-3 top-3 rounded-sm bg-paper/95 px-2 py-1 text-ink">
-            {common("sample")}
+        {photos ? (
+          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-night/65 px-2.5 py-1 text-[0.78125rem] font-medium text-on-dark backdrop-blur-sm">
+            <ImageIcon className="h-3.5 w-3.5" />
+            {t("photos", { count: photos })}
           </span>
         ) : null}
-      </Link>
-      <div className="flex flex-1 flex-col p-6">
-        <p className="t-meta-sm flex flex-wrap items-center gap-x-2.5 text-accent">
-          <span>{course.status === "upcoming" ? t("upcoming") : t("past")}</span>
-          {loc(course.type, locale) ? (
-            <>
-              <span aria-hidden="true" className="text-line-strong">
-                /
-              </span>
-              <span className="text-muted">{loc(course.type, locale)}</span>
-            </>
-          ) : null}
-        </p>
-        <h3 className="t-h4 mt-3 text-balance text-ink transition-colors group-hover:text-accent">
-          <Link href={href}>{loc(course.title, locale)}</Link>
-        </h3>
-        <dl className="mt-5 space-y-2.5 text-sm leading-6">
-          {rows.map(([label, value]) => (
-            <div key={label} className="flex flex-wrap gap-x-2">
-              <dt className="min-w-0 shrink-0 text-muted">{label}:</dt>
-              <dd className="min-w-0 text-ink">{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="t-small mt-5 flex-1 text-muted">
-          {loc(course.description, locale)}
-        </p>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <Link href={href} className={buttonClassName("secondary")}>
-            {common("learnMore")}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="t-h4 text-balance text-ink">
+          <Link href={`/courses/${course.slug}`} className="after:absolute after:inset-0">
+            {title}
           </Link>
-          {course.registrationUrl ? (
-            <a
-              href={course.registrationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={buttonClassName("primary")}
-            >
-              {common("register")}
-            </a>
-          ) : null}
-        </div>
+        </h3>
+        <p className="t-meta mt-auto flex items-center gap-2 pt-3 text-muted">
+          <CalendarIcon className="h-3.5 w-3.5" />
+          {loc(course.date, locale)}
+        </p>
       </div>
     </article>
   );

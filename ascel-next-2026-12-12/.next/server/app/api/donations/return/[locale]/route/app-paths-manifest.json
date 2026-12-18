@@ -1,0 +1,3 @@
+{
+  "/api/donations/return/[locale]/route": "app/api/donations/return/[locale]/route.js"
+}

@@ -8,12 +8,14 @@ import { alternateLanguageUrls } from "@/lib/seo";
 const staticPaths = [
   "/",
   "/about",
+  "/founders",
   "/programs",
   "/courses",
   "/simulation-center",
   "/news",
   "/donate",
   "/contact",
+  "/refund-policy",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

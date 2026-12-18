@@ -1,35 +1,51 @@
-import Image from "next/image";
-import type { GalleryImage } from "@/types";
-import { loc } from "@/lib/utils";
+import type { GalleryImage, LocalizedString } from "@/types";
+import { cn, loc } from "@/lib/utils";
+import { imageSize } from "@/lib/media";
+import { Lightbox } from "@/components/ui/Lightbox";
 
+/**
+ * A course or article gallery. The first photograph leads at double size when
+ * it is large enough not to blur; every tile opens the lightbox. Real event
+ * photography is the strongest proof the site has, so it is shown large.
+ */
 export function Gallery({
   images,
   locale,
   title,
+  credit,
+  lead: leadOverride,
+  className,
 }: {
-  images: GalleryImage[];
+  images: Array<GalleryImage & { caption?: LocalizedString; width?: number }>;
   locale: string;
   title: string;
+  /** One source line under the grid, e.g. "Photographs: AnklePro". */
+  credit?: string;
+  /** Force the double-size first tile on or off; by default it depends on size and count. */
+  lead?: boolean;
+  className?: string;
 }) {
   if (!images.length) return null;
+  const leadSize = images[0].width ? { width: images[0].width } : imageSize(images[0].url);
+  const lead = leadOverride ?? (images.length > 4 && (!leadSize || leadSize.width >= 1000));
 
   return (
-    <section className="mt-16">
-      <h2 className="t-h2 text-balance text-ink">{title}</h2>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {images.map((image, index) => (
-          <li key={image.url} className="relative aspect-[4/3] overflow-hidden rounded-md bg-mist">
-            <Image
-              src={image.url}
-              alt={loc(image.alt, locale)}
-              fill
-              className="object-cover"
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              loading={index < 3 ? undefined : "lazy"}
-            />
-          </li>
-        ))}
-      </ul>
+    <section className={cn(className)}>
+      <div className="flex items-baseline justify-between gap-6 border-b border-line pb-4">
+        <h2 className="t-h3 text-ink">{title}</h2>
+        <p className="t-meta tabular-nums text-muted">{images.length}</p>
+      </div>
+      <div className="mt-6">
+        <Lightbox
+          lead={lead}
+          images={images.map((image) => ({
+            src: image.url,
+            alt: loc(image.alt, locale),
+            caption: image.caption ? loc(image.caption, locale) : undefined,
+          }))}
+        />
+      </div>
+      {credit ? <p className="t-caption mt-4 text-muted">{credit}</p> : null}
     </section>
   );
 }
