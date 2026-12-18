@@ -18,19 +18,19 @@ export function FooterCta() {
   if (pathname === "/donate") return null;
 
   return (
-    <div className="border-b border-night-line">
+    <div className="bg-accent text-ink">
       <div className="mx-auto grid w-full max-w-[88rem] gap-8 px-5 py-14 sm:px-6 md:px-8 md:py-20 lg:grid-cols-12 lg:items-end lg:gap-10">
         <div className="lg:col-span-7">
-          <p className="t-eyebrow text-accent-light">{nav("donate")}</p>
-          <p className="t-h1 mt-5 max-w-2xl text-balance text-on-dark">{t("title")}</p>
-          <p className="t-body mt-5 max-w-xl text-on-dark/70">{t("body")}</p>
+          <p className="t-eyebrow text-ink [&::before]:bg-ink">{nav("donate")}</p>
+          <p className="t-h1 mt-5 max-w-2xl text-balance text-ink">{t("title")}</p>
+          <p className="t-body mt-5 max-w-xl text-ink">{t("body")}</p>
         </div>
         <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-          <Link href="/donate" className={buttonClassName("support", undefined, "lg")}>
+          <Link href="/donate" className={buttonClassName("primary", undefined, "lg")}>
             {t("donateNow")}
             <ArrowRightIcon className="btn-arrow" />
           </Link>
-          <Link href="/contact" className={buttonClassName("outlineDark", undefined, "lg")}>
+          <Link href="/contact" className={buttonClassName("secondary", "border-ink bg-transparent hover:bg-ink/8", "lg")}>
             {nav("contact")}
           </Link>
         </div>

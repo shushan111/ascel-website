@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/ui/LegalPage";
+import { PolicyBody } from "@/components/ui/PolicyBody";
+import { termsIntro, termsSections, termsUpdated } from "@/data/terms";
 
 export async function generateMetadata({
   params,
@@ -14,7 +16,6 @@ export async function generateMetadata({
     description: t("termsTitle"),
     path: "/terms",
     locale,
-    noIndex: true,
   });
 }
 
@@ -27,5 +28,15 @@ export default async function TermsPage({
   setRequestLocale(locale);
   const t = await getTranslations("Legal");
 
-  return <LegalPage title={t("termsTitle")} body={t("termsBody")} />;
+  return (
+    <LegalPage title={t("termsTitle")}>
+      <PolicyBody
+        intro={termsIntro}
+        sections={termsSections}
+        updated={termsUpdated}
+        contactTitle={t("legalContactTitle")}
+        locale={locale}
+      />
+    </LegalPage>
+  );
 }

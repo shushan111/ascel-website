@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/lib/config";
 import { Header } from "@/components/layout/Header";
+import { UtilityBar } from "@/components/layout/UtilityBar";
 import { Footer } from "@/components/layout/Footer";
 import "../globals.css";
 
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
         >
           {navT("skip")}
         </a>
+        <UtilityBar locale={locale} />
         <Header />
         <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

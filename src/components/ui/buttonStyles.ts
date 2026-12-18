@@ -26,7 +26,7 @@ const variants: Record<ButtonVariant, string> = {
   // The support action. Bronze is spent here and almost nowhere else, so the
   // way to give is recognisable on every page. Ink on bronze is 5.6:1.
   support:
-    "border border-accent bg-accent text-ink hover:border-accent-hover hover:bg-accent-hover",
+    "border border-accent bg-accent text-ink shadow-[0_1px_2px_rgb(28_28_26/0.08)] hover:border-accent-hover hover:bg-accent-hover hover:shadow-lift",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -47,7 +47,7 @@ export function buttonClassName(
   size: ButtonSize = "md",
 ) {
   return cn(
-    "group/btn inline-flex select-none items-center justify-center gap-2 rounded-sm text-center font-medium tracking-[0.005em]",
+    "group/btn inline-flex select-none items-center justify-center gap-2 rounded-sm text-center font-semibold tracking-[0.01em]",
     "transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out active:translate-y-px",
     "disabled:pointer-events-none disabled:opacity-55 aria-busy:pointer-events-none aria-busy:opacity-80",
     "[&_.btn-arrow]:transition-transform [&_.btn-arrow]:duration-200 hover:[&_.btn-arrow]:translate-x-0.5",

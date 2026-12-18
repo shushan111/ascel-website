@@ -40,7 +40,7 @@ export async function ProgramCard({
         />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-8">
-        <p className="t-label text-accent-ink">{loc(program.category, locale)}</p>
+        <p className="t-eyebrow text-accent-ink">{loc(program.category, locale)}</p>
         <h3 className="t-h2 mt-3 text-balance text-ink">
           {linkProps ? (
             <a {...linkProps} className="after:absolute after:inset-0">
@@ -52,10 +52,10 @@ export async function ProgramCard({
             </Link>
           )}
         </h3>
-        <p className="t-body mt-4 text-muted">{loc(program.description, locale)}</p>
+        <p className="t-body mb-8 mt-4 text-muted">{loc(program.description, locale)}</p>
         <span
           aria-hidden="true"
-          className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.96875rem] font-medium text-ink transition-colors group-hover:text-accent-ink"
+          className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-5 text-[0.96875rem] font-semibold text-ink transition-colors group-hover:text-accent-ink"
         >
           {label}
           {target.external ? (

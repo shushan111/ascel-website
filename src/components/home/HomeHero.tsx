@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getIntroMetrics } from "@/data/metrics";
 import { loc } from "@/lib/utils";
+import { projectMeta } from "@/data/project";
 import { buttonClassName } from "@/components/ui/buttonStyles";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -15,52 +16,52 @@ import { ArrowRightIcon } from "@/components/ui/icons";
  */
 export async function HomeHero({ locale }: { locale: string }) {
   const t = await getTranslations("Home");
+  const project = await getTranslations("ProjectHero");
   const metrics = getIntroMetrics();
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-night">
-        <Image
-          src="/images/hero-group-hall.jpg"
-          alt={t("heroImageAlt")}
-          fill
-          priority
-          quality={90}
-          sizes="100vw"
-          className="-z-10 object-cover object-[center_65%]"
-        />
-        {/* Legibility, not decoration: dark where the text sits, clear where
-            the people are. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-t from-night/92 via-night/55 to-night/15 lg:bg-linear-to-r lg:from-night/90 lg:via-night/50 lg:to-night/5"
-        />
-
-        <Container
-          width="wide"
-          className="flex min-h-[34rem] flex-col justify-end pb-28 pt-28 sm:min-h-[38rem] md:pb-36 lg:min-h-[min(calc(100svh-var(--header-h)),52rem)] lg:pb-40"
-        >
-          <div className="max-w-[44rem]">
-            <p className="t-eyebrow text-on-dark/80">{t("heroEyebrow")}</p>
-            <h1 className="t-hero mt-5 text-balance text-on-dark">{t("heroHeadline")}</h1>
-            <p className="t-lead mt-6 max-w-[34rem] text-on-dark/80">{t("heroSupporting")}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/#work" className={buttonClassName("onDark", undefined, "lg")}>
-                {t("heroCtaWork")}
+      {/* Two halves of one first screen: the claim and the actions on the
+          page's own ground, and what a gift builds — the restored monument in
+          its city — running to the right edge. Photos never carry text. */}
+      <section className="grid bg-canvas lg:min-h-[min(calc(100svh-var(--header-h)-2.5rem),48rem)] lg:grid-cols-2">
+        <div className="flex items-center px-5 pb-10 pt-10 sm:px-6 sm:pt-14 md:px-8 lg:py-16 lg:pl-[max(2rem,calc((100vw-88rem)/2+2rem))] lg:pr-12 xl:pr-16">
+          <div className="max-w-[40rem]">
+            <p className="t-eyebrow text-accent-ink">{t("heroEyebrow")}</p>
+            <h1 className="t-hero mt-5 text-balance text-ink">{t("heroHeadline")}</h1>
+            <p className="t-body mt-6 text-body">{t("heroSupporting")}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/donate" className={buttonClassName("support", undefined, "lg")}>
+                {t("heroCtaSupport")}
                 <ArrowRightIcon className="btn-arrow" />
               </Link>
-              <Link href="/donate" className={buttonClassName("outlineDark", undefined, "lg")}>
-                {t("heroCtaSupport")}
+              <Link href="/#work" className={buttonClassName("secondary", undefined, "lg")}>
+                {t("heroCtaWork")}
               </Link>
             </div>
           </div>
-        </Container>
+        </div>
+
+        <figure className="relative min-h-[18rem] sm:min-h-[26rem] lg:min-h-0">
+          <Image
+            src="/images/project/facade-after.webp"
+            alt={project("imageAlt")}
+            fill
+            priority
+            quality={85}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[55%_70%]"
+          />
+          <figcaption className="absolute bottom-0 left-0 bg-night px-4 py-2.5 text-[0.84375rem] font-medium text-on-dark sm:px-5">
+            {loc(projectMeta.addressLine, locale)}
+          </figcaption>
+        </figure>
       </section>
 
       {metrics.length ? (
-        <section aria-labelledby="proof-title" className="relative z-10 bg-canvas pb-4">
+        <section aria-labelledby="proof-title" className="relative z-10 bg-canvas pb-4 pt-10 lg:pt-12">
           <Container width="wide">
-            <div className="card -mt-16 grid gap-8 p-6 shadow-panel sm:p-8 md:-mt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
+            <div className="grid gap-8 border-y border-ink/80 py-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-10">
               <div className="lg:col-span-4">
                 <p className="t-eyebrow text-muted">{t("proofEyebrow")}</p>
                 <h2 id="proof-title" className="t-h3 mt-3 max-w-xs text-balance text-ink">
@@ -69,9 +70,9 @@ export async function HomeHero({ locale }: { locale: string }) {
               </div>
               <dl className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 lg:col-span-8">
                 {metrics.map((metric) => (
-                  <div key={metric.id} className="flex flex-col-reverse border-l border-line pl-4 sm:pl-5">
-                    <dt className="t-small mt-2 text-muted">{loc(metric.label, locale)}</dt>
-                    <dd className="t-figure-sm text-ink">{metric.display}</dd>
+                  <div key={metric.id} className="flex flex-col justify-start self-start border-l-2 border-accent pl-4 sm:pl-5">
+                    <dt className="t-small order-2 mt-2 text-muted">{loc(metric.label, locale)}</dt>
+                    <dd className="t-figure order-1 text-ink">{metric.display}</dd>
                   </div>
                 ))}
               </dl>

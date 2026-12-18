@@ -1,0 +1,73 @@
+{
+  "title": "Pick a look for ASCEL",
+  "question": "Ընտրեք նոր տեսքը։ Գույները բոլոր տարբերակներում նույնն են։",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Շինհրապարակի վահանակ",
+      "kicker": "THE ROLL",
+      "lineage": "Restoration-site project signboards and hoardings on Armenian monuments",
+      "thesis": "Կայքը՝ որպես վերականգնվող շենքի առջև փակցված նախագծի վահանակ. մեծ թվեր, մասերով կառուցում, ով ինչ է արել։",
+      "palette": ["#f5f2ec", "#fcfbf8", "#1c1c1a", "#a98252", "#788077"],
+      "materials": ["bolted signboard panels", "stencilled figures", "tuff-stone ground", "bronze donor plates"],
+      "viewport": "Full-width signboard: project name in very large type, a panel grid with area figures and build order (roof → facade → lab → classrooms → equipment → courtyard), and the Donate action as the board's own bronze plate; the real course photograph sits in one framed panel.",
+      "risk": "Can feel industrial if panel edges are heavy; the photos must keep warmth.",
+      "raised": [
+        {"from": "challenger-seven-segment", "raise": "Unfunded parts of the building are drawn as ghost cells, as carefully as the funded ones."},
+        {"from": "challenger-shareware", "raise": "Giving is one clear linear sequence: part → amount → details, never branching."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Ճարտարապետի գծագիր",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Measured restoration drawings of Gyumri's black-tuff buildings",
+      "thesis": "Կայքը՝ որպես վերականգնման գծագրերի թերթ. չափսեր, ճակատներ, թերթի անկյունային կնիք։",
+      "palette": ["#f5f2ec", "#fcfbf8", "#1c1c1a", "#a98252"],
+      "materials": ["hairline drafting", "dimension lines", "sheet title blocks"],
+      "viewport": "A drawing sheet: the facade elevation drawn in line across the top, the headline in the title block, dimensioned figures.",
+      "risk": "Also the most expected direction for an architecture-led project; can feel cold to donors."
+    },
+    {
+      "id": "challenger-seven-segment",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-seven-segment-alarm-clock",
+      "label": "Seven-segment",
+      "verdict": "declined",
+      "lineage": "LED clocks and scoreboards",
+      "palette": ["#111111", "#e33"],
+      "materials": ["LED segments"],
+      "case": "Donors do not recognise a medical-building appeal in a scoreboard.",
+      "kept": "Absence drawn as deliberately as presence."
+    },
+    {
+      "id": "challenger-shareware",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-shareware-installer-screens",
+      "label": "Shareware installer",
+      "verdict": "declined",
+      "lineage": "90s install wizards",
+      "palette": ["#c0c0c0", "#000080"],
+      "materials": ["beveled chrome"],
+      "case": "Reads as a joke next to surgical training.",
+      "kept": "A linear, gated sequence."
+    },
+    {"id": "challenger-neon", "kind": "challenger", "catalogId": "magnetism-electricity-plasma-hand-bent-neon-circuit", "label": "Neon", "verdict": "declined", "palette": ["#0a0a14", "#3355ff"], "materials": ["glass tube"], "case": "Nightlife register; loses trust.", "kept": "One continuous line as the page's spine."},
+    {"id": "challenger-silk", "kind": "challenger", "catalogId": "generative-art-computational-color-chord-counterpoint", "label": "Silk canopy", "verdict": "declined", "palette": ["#2b3a8c", "#c0392b", "#f4b400"], "materials": ["translucent silk"], "case": "Needs a saturated palette the brand cannot use.", "kept": "Overlap as a meaningful joint state."},
+    {"id": "challenger-itasha", "kind": "challenger", "catalogId": "pop-culture-shelf-itasha-vinyl-wrap", "label": "Vinyl wrap", "verdict": "declined", "palette": ["#ff3e9a", "#111"], "materials": ["printed vinyl"], "case": "No audience identification.", "kept": "Art scaled across panel breaks."},
+    {"id": "challenger-crt", "kind": "challenger", "catalogId": "medium-native-crt-arcade-pixel-glow", "label": "Arcade CRT", "verdict": "declined", "palette": ["#000", "#ffd700"], "materials": ["pixels"], "case": "No audience identification.", "kept": "Integer grid discipline."}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "Սովորական բարեգործական կայք. մեծ լուսանկար, վերնագիր, կոճակ, քարտերի շարքեր։",
+    "palette": ["#f5f2ec", "#fcfbf8", "#1c1c1a", "#a98252"],
+    "materials": ["clean grid", "photography"],
+    "viewport": "Photo hero with headline and two buttons, then rows of cards.",
+    "risk": "Close to what the site already is."
+  }
+}

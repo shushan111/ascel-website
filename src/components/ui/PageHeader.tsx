@@ -40,9 +40,9 @@ export async function PageHeader({
   return (
     <header
       className={cn(
-        "pb-12 md:pb-16",
-        breadcrumbs ? "pt-4 md:pt-6" : "pt-12 md:pt-20",
-        tone === "canvas" ? "bg-canvas" : "bg-paper",
+        "border-b border-line pb-12 md:pb-16",
+        breadcrumbs ? "pt-5 md:pt-7" : "pt-12 md:pt-20",
+        tone === "canvas" ? "bg-paper" : "bg-paper",
         className,
       )}
     >
