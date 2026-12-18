@@ -8,29 +8,30 @@ import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/icons";
 
 /**
- * The first screen is the organisation at work: a real course, real doctors,
- * real instruments. The proof — what the work adds up to — rides on a panel
+ * The first screen is the building the center is restoring, as it will look
+ * once the work is done. The proof — what the work adds up to — rides on a panel
  * across the hero's lower edge, so the claim and its evidence are read
  * together instead of a screen apart.
  */
 export async function HomeHero({ locale }: { locale: string }) {
   const t = await getTranslations("Home");
+  const monument = await getTranslations("Monument");
   const metrics = getIntroMetrics();
 
   return (
     <>
       <section className="relative isolate overflow-hidden bg-night">
         <Image
-          src="/images/hero-group-hall.jpg"
-          alt={t("heroImageAlt")}
+          src="/images/project/facade-after.webp"
+          alt={monument("altAfter")}
           fill
           priority
           quality={90}
           sizes="100vw"
-          className="-z-10 object-cover object-[center_65%]"
+          className="-z-10 object-cover object-center"
         />
         {/* Legibility, not decoration: dark where the text sits, clear where
-            the people are. */}
+            the facade is. */}
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-linear-to-t from-night/92 via-night/55 to-night/15 lg:bg-linear-to-r lg:from-night/90 lg:via-night/50 lg:to-night/5"
