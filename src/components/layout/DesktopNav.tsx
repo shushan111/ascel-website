@@ -27,7 +27,7 @@ export function DesktopNav() {
                 title={"shortKey" in item ? t(item.key) : undefined}
                 className={cn(
                   "relative inline-flex min-h-10 items-center whitespace-nowrap rounded-sm px-1 text-[0.8125rem] transition-colors duration-200 min-[1152px]:px-2 min-[1152px]:text-[0.875rem] xl:px-2.5 xl:text-[0.9375rem] min-[1440px]:px-3.5",
-                  active ? "font-medium text-ink" : "text-muted hover:bg-mist/70 hover:text-ink",
+                  active ? "font-medium text-ink" : "text-muted hover:text-ink",
                 )}
               >
                 {label}

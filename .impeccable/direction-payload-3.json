@@ -1,0 +1,196 @@
+{
+ "title": "Pick a look for ASCEL",
+ "question": "Նոր փուլ։ Գույները, լոգոն, նկարները և տեքստերը բոլոր տարբերակներում նույնն են։",
+ "options": [
+  {
+   "id": "assigned",
+   "kind": "assigned",
+   "label": "Վիրահատարանի տախտակ",
+   "kicker": "THE ROLL",
+   "lineage": "The operating-theatre board: today's list and the instrument count, written up on the wall",
+   "thesis": "Կայքը՝ ինչպես վիրահատարանի պատի տախտակ. օրվա ցուցակ, շենքի մասերի «հաշվարկ», որոնցից յուրաքանչյուրը նշվում է, երբ ֆինանսավորվում է։",
+   "palette": [
+    "#fcfbf8",
+    "#1c1c1a",
+    "#a98252",
+    "#788077",
+    "#f5f2ec"
+   ],
+   "materials": [
+    "white board ground ruled into a fixed grid",
+    "ink entries in a firm hand",
+    "count boxes ticked in bronze",
+    "sage for completed rows"
+   ],
+   "viewport": "A ruled board fills the first screen. Top row: ASCEL and the date line. Left column: the headline written as the board's title. Right: a count table listing the six parts of the building (roof, facade, cadaver lab, operating room, classrooms, courtyard) with empty count boxes and the Donate action as the box you tick. Below the board: the next course as today's list row.",
+   "risk": "Clinical; it must stay warm through the course photographs, and the grid must not read as a spreadsheet.",
+   "raised": [
+    {
+     "from": "challenger-six-pack",
+     "raise": "Each part of the building owns one fixed cell and one truth; nothing is a decorative card."
+    },
+    {
+     "from": "challenger-teen-quiz",
+     "raise": "The page runs toward one destination box at the foot: the gift form."
+    },
+    {
+     "from": "challenger-tensegrity",
+     "raise": "Every gift is traced to the exact part it builds."
+    },
+    {
+     "from": "challenger-deep-dive",
+     "raise": "One vertical axis rules every line of copy, top to bottom."
+    },
+    {
+     "from": "challenger-algorave",
+     "raise": "What comes next (the next course, the next part to fund) is always visible before you reach it."
+    }
+   ]
+  },
+  {
+   "id": "model-pick",
+   "kind": "pick",
+   "label": "Գյումրու քար",
+   "kicker": "IMPECCABLE’S PICK",
+   "lineage": "Gyumri's two-colour tuff masonry: black and red stone laid in courses",
+   "thesis": "Էջը շարված է ինչպես Գյումրու պատը. սև և կարմրավուն տուֆի շարքեր, իսկ քո նվերը վերջին քարն է, որ դրվում է իր տեղում։",
+   "palette": [
+    "#1b1a17",
+    "#a98252",
+    "#f5f2ec",
+    "#cfae80",
+    "#1c1c1a"
+   ],
+   "materials": [
+    "courses of black tuff (night) and red tuff (bronze)",
+    "deep mortar joints as the grid",
+    "carved, cut-in headings",
+    "photographs set like stones in the wall"
+   ],
+   "viewport": "The first screen is a wall: bands of black and bronze stone blocks of varied length, laid in courses. The headline is cut into one wide black block, the facade photograph is set as another block, and the Donate action is the one bronze block still missing from its course, which settles into place on hover.",
+   "risk": "Familiar: heritage stone is where many runs for a Gyumri project would land; it must avoid looking like a tourism site."
+  },
+  {
+   "id": "challenger-festival",
+   "kind": "challenger",
+   "catalogId": "posters-covers-sleeves-festival-lineup-poster",
+   "label": "Lineup poster",
+   "verdict": "competitive",
+   "lineage": "Festival lineup sheets set in one face",
+   "palette": [
+    "#a98252",
+    "#1c1c1a"
+   ],
+   "materials": [
+    "type only"
+   ],
+   "case": "Strong for faculty and partner names as a billing; holds clarity, loses audience identification. Waits in the re-roll pool.",
+   "risk": "Hides the photographs that prove the work.",
+   "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-festival-lineup-poster-hero.webp"
+  },
+  {
+   "id": "challenger-six-pack",
+   "kind": "challenger",
+   "catalogId": "signals-instruments-night-flight-six-pack",
+   "label": "Instrument panel",
+   "verdict": "declined",
+   "palette": [
+    "#0b0b0b",
+    "#e8e8e8"
+   ],
+   "materials": [
+    "gauges"
+   ],
+   "case": "Gauges need funding figures the site does not publish.",
+   "kept": "One fixed cell, one truth, per part."
+  },
+  {
+   "id": "challenger-algorave",
+   "kind": "challenger",
+   "catalogId": "medium-native-algorave-source-floor",
+   "label": "Algorave",
+   "verdict": "declined",
+   "palette": [
+    "#000",
+    "#3f3"
+   ],
+   "materials": [
+    "code buffer"
+   ],
+   "case": "No audience identification.",
+   "kept": "What comes next is visible before it arrives."
+  },
+  {
+   "id": "challenger-teen-quiz",
+   "kind": "challenger",
+   "catalogId": "pop-culture-shelf-teen-magazine-quiz",
+   "label": "Magazine quiz",
+   "verdict": "declined",
+   "palette": [
+    "#ff3e9a",
+    "#b6ff00"
+   ],
+   "materials": [
+    "collage"
+   ],
+   "case": "Wrong register for surgical training.",
+   "kept": "A single destination box at the foot."
+  },
+  {
+   "id": "challenger-tensegrity",
+   "kind": "challenger",
+   "catalogId": "kinetic-sculpture-automata-tensegrity-breathing-column",
+   "label": "Tensegrity",
+   "verdict": "declined",
+   "palette": [
+    "#222",
+    "#d33"
+   ],
+   "materials": [
+    "rods and cord"
+   ],
+   "case": "Abstract; donors do not read force diagrams.",
+   "kept": "Every load traced to its counterforce."
+  },
+  {
+   "id": "challenger-deep-dive",
+   "kind": "challenger",
+   "catalogId": "rivers-tides-ocean-depths-mesophotic-deep-dive",
+   "label": "Deep dive",
+   "verdict": "declined",
+   "palette": [
+    "#0a1a3a",
+    "#3ff"
+   ],
+   "materials": [
+    "depth axis"
+   ],
+   "case": "Needs a blue palette the brand cannot use.",
+   "kept": "One vertical axis rules the page."
+  }
+ ],
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ },
+ "canon": true,
+ "canonCard": {
+  "kind": "canon",
+  "label": "The usual",
+  "thesis": "Սովորական բարեգործական կայք. մեծ լուսանկար, վերնագիր, կոճակ, քարտերի շարքեր։",
+  "palette": [
+   "#f5f2ec",
+   "#fcfbf8",
+   "#1c1c1a",
+   "#a98252"
+  ],
+  "materials": [
+   "clean grid",
+   "photography"
+  ],
+  "viewport": "Photo hero with headline and two buttons, then rows of cards.",
+  "risk": "This is what you have now."
+ }
+}

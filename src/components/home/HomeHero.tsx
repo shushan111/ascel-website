@@ -1,84 +1,84 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getIntroMetrics } from "@/data/metrics";
+import { projectFigures, projectMeta } from "@/data/project";
 import { loc } from "@/lib/utils";
 import { buttonClassName } from "@/components/ui/buttonStyles";
 import { Container } from "@/components/ui/Container";
-import { ArrowRightIcon } from "@/components/ui/icons";
+import { FadeIn } from "@/components/motion/FadeIn";
+import { ArrowRightIcon, MapPinIcon } from "@/components/ui/icons";
+import { ExpandingFacade, FacadeScrub } from "./HeroScenes";
 
 /**
- * The first screen is the organisation at work: a real course, real doctors,
- * real instruments. The proof — what the work adds up to — rides on a panel
- * across the hero's lower edge, so the claim and its evidence are read
- * together instead of a screen apart.
+ * The opening, in the manner of a product page: one centered claim and two
+ * actions, then the restored facade opening to full width, then the same
+ * facade wiped from today to after as the visitor scrolls, then the figures
+ * that size the building and the way into the full project.
  */
 export async function HomeHero({ locale }: { locale: string }) {
   const t = await getTranslations("Home");
-  const metrics = getIntroMetrics();
+  const hero = await getTranslations("ProjectHero");
+  const monument = await getTranslations("Monument");
+  const unit = locale === "hy" ? "քմ" : "m²";
+  const figures = projectFigures.slice(0, 3);
 
   return (
-    <>
-      <section className="relative isolate overflow-hidden bg-night">
-        <Image
-          src="/images/hero-group-hall.jpg"
-          alt={t("heroImageAlt")}
-          fill
-          priority
-          quality={90}
-          sizes="100vw"
-          className="-z-10 object-cover object-[center_65%]"
-        />
-        {/* Legibility, not decoration: dark where the text sits, clear where
-            the people are. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-t from-night/92 via-night/55 to-night/15 lg:bg-linear-to-r lg:from-night/90 lg:via-night/50 lg:to-night/5"
-        />
+    <section aria-labelledby="hero-title" className="bg-canvas">
+      <Container width="wide" className="pb-12 pt-12 text-center sm:pb-16 sm:pt-16 lg:pb-16 lg:pt-20">
+        <p className="t-label text-accent-ink">{t("heroEyebrow")}</p>
+        <h1 id="hero-title" className="t-hero mx-auto mt-5 max-w-[20ch] text-balance text-ink">
+          {t("heroHeadline")}
+        </h1>
+        <p className="t-lead mx-auto mt-6 max-w-[46rem] text-muted">{t("heroSupporting")}</p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link href="/donate" className={buttonClassName("support", "w-full sm:w-auto", "lg")}>
+            {t("heroCtaSupport")}
+            <ArrowRightIcon className="btn-arrow" />
+          </Link>
+          <Link href="/#work" className={buttonClassName("ghost", "w-full text-accent-ink hover:bg-transparent hover:underline sm:w-auto", "lg")}>
+            {t("heroCtaWork")}
+            <ArrowRightIcon className="btn-arrow" />
+          </Link>
+        </div>
+      </Container>
 
-        <Container
-          width="wide"
-          className="flex min-h-[34rem] flex-col justify-end pb-28 pt-28 sm:min-h-[38rem] md:pb-36 lg:min-h-[min(calc(100svh-var(--header-h)),52rem)] lg:pb-40"
-        >
-          <div className="max-w-[44rem]">
-            <p className="t-eyebrow text-on-dark/80">{t("heroEyebrow")}</p>
-            <h1 className="t-hero mt-5 text-balance text-on-dark">{t("heroHeadline")}</h1>
-            <p className="t-lead mt-6 max-w-[34rem] text-on-dark/80">{t("heroSupporting")}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/#work" className={buttonClassName("onDark", undefined, "lg")}>
-                {t("heroCtaWork")}
-                <ArrowRightIcon className="btn-arrow" />
-              </Link>
-              <Link href="/donate" className={buttonClassName("outlineDark", undefined, "lg")}>
-                {t("heroCtaSupport")}
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <ExpandingFacade alt={hero("imageAlt")} caption={loc(projectMeta.addressLine, locale)} />
 
-      {metrics.length ? (
-        <section aria-labelledby="proof-title" className="relative z-10 bg-canvas pb-4">
-          <Container width="wide">
-            <div className="card -mt-16 grid gap-8 p-6 shadow-panel sm:p-8 md:-mt-20 lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
-              <div className="lg:col-span-4">
-                <p className="t-eyebrow text-muted">{t("proofEyebrow")}</p>
-                <h2 id="proof-title" className="t-h3 mt-3 max-w-xs text-balance text-ink">
-                  {t("proofTitle")}
-                </h2>
-              </div>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 lg:col-span-8">
-                {metrics.map((metric) => (
-                  <div key={metric.id} className="flex flex-col-reverse border-l border-line pl-4 sm:pl-5">
-                    <dt className="t-small mt-2 text-muted">{loc(metric.label, locale)}</dt>
-                    <dd className="t-figure-sm text-ink">{metric.display}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </Container>
-        </section>
-      ) : null}
-    </>
+      {/* The building's claim, said once and large, before the comparison. */}
+      <Container width="wide" className="pb-6 pt-28 text-center sm:pt-36 lg:pt-44">
+        <FadeIn>
+          <h2 className="t-h1 mx-auto max-w-[30ch] text-balance text-ink">{hero("supportingEmphasis")}</h2>
+        </FadeIn>
+      </Container>
+
+      <FacadeScrub
+        before={{ alt: monument("altBefore"), label: monument("nowLabel"), caption: monument("captionBefore") }}
+        after={{ alt: hero("imageAlt"), label: monument("afterLabel"), caption: monument("captionAfter") }}
+      />
+
+      {/* What the drawings size, and the way into the full project. */}
+      <Container width="wide" className="pb-24 pt-8 sm:pb-32 lg:pb-40">
+        <dl className="grid grid-cols-1 gap-12 text-center sm:grid-cols-3 sm:gap-6">
+          {figures.map((figure, index) => (
+            <FadeIn key={figure.id} delay={index * 0.08} className="flex flex-col">
+              <dd className="t-figure order-1 text-ink">
+                {figure.value}
+                {figure.unit ? <span className="ml-1.5 text-[0.4em] font-medium tracking-normal text-muted">{unit}</span> : null}
+              </dd>
+              <dt className="t-body order-2 mt-3 text-muted">{loc(figure.label, locale)}</dt>
+            </FadeIn>
+          ))}
+        </dl>
+        <div className="mt-14 flex flex-col items-center gap-4 text-center">
+          <p className="t-small flex items-center gap-2 text-muted">
+            <MapPinIcon className="text-accent-ink" />
+            {loc(projectMeta.addressLine, locale)}
+          </p>
+          <Link href="/simulation-center" className={buttonClassName("primary", undefined, "lg")}>
+            {hero("secondaryCta")}
+            <ArrowRightIcon className="btn-arrow" />
+          </Link>
+        </div>
+      </Container>
+    </section>
   );
 }

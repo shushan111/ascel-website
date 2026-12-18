@@ -1,0 +1,67 @@
+{
+  "title": "Pick a look for ASCEL",
+  "question": "Նոր, համարձակ տարբերակներ։ Գույները, լոգոն, նկարները և տեքստերը բոլորում նույնն են։",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Լուսավոր սխեմա",
+      "kicker": "THE ROLL",
+      "lineage": "Kraftwerk Man-Machine: line diagrams on a strict grid",
+      "thesis": "Ինչպես մետրոյի քարտեզ. մուգ ֆոնի վրա բրոնզե գծերը միացնում են շենքի բոլոր մասերը, և քո նվերից «հոսանքը» հասնում է դրանց։",
+      "palette": ["#1b1a17", "#f1eee7", "#a98252", "#cfae80", "#788077"],
+      "materials": ["flat night ground", "orthogonal bronze connector lines", "lit and unlit nodes", "tracked caps on a visible module grid"],
+      "viewport": "Night ground with a visible module grid. The headline in large tracked type at left; at right, the building drawn as a wiring diagram: six nodes (roof, facade, cadaver lab, operating room, classrooms, courtyard) joined by orthogonal bronze lines. The Donate button is the diagram's source node; on load, current travels from it along the lines. Real photos sit in grid cells.",
+      "risk": "Dark and technical; donors who expect warmth may find it cold unless the photographs carry the human side.",
+      "raised": [
+        {"from": "challenger-split-flap", "raise": "Course dates read like a departure board: fixed columns, rows ranked by date, open courses lit."},
+        {"from": "challenger-film-bloom", "raise": "Course photographs run as one continuous strip with frame numbers, not a card grid."},
+        {"from": "challenger-ascii", "raise": "One strict grid is the whole composition; nothing floats off it."}
+      ]
+    },
+    {
+      "id": "challenger-provenance",
+      "kind": "challenger",
+      "catalogId": "exhibition-museum-curation-provenance-ribbon",
+      "label": "Բրոնզե ժապավեն",
+      "kicker": "STRONGEST ALTERNATE",
+      "verdict": "wins",
+      "lineage": "Museum provenance ribbons: one object's whole life as a single line",
+      "thesis": "Մեկ բրոնզե ժապավեն իջնում է ամբողջ էջով՝ հուշարձանի կյանքը 19-րդ դարից մինչև այսօր, իսկ շենքի դեռ չկառուցված մասերը չհյուսված թել են, որը քո նվերն է հյուսում։",
+      "palette": ["#f5f2ec", "#fcfbf8", "#1c1c1a", "#a98252", "#788077"],
+      "materials": ["archival stone ground", "one continuous bronze ribbon", "unwoven grey thread for what is not yet built", "dated small caps at every fold"],
+      "viewport": "Stone ground. A wide bronze ribbon enters top left and folds down the page. At its first fold: the headline and the facade today; the next fold: 2019, the first course; then 2026, the design; then the ribbon frays into grey thread labelled with the unbuilt parts, ending at the Donate action where the thread meets the bronze.",
+      "case": "Beats the leader on both axes: donors to a 19th-century monument recognise heritage and restoration at once, and the ribbon makes the story legible — what was, what ASCEL has done, what a gift completes. Every date comes from the site's own copy.",
+      "risk": "A long vertical story; the Donate action must stay visible in the header and at each fold so it never feels buried.",
+      "hero": "https://impeccable.style/worlds/cards/exhibition-museum-curation-provenance-ribbon-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/exhibition-museum-curation-provenance-ribbon.webp"
+    },
+    {
+      "id": "challenger-passport",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-well-traveled-passport",
+      "label": "Passport",
+      "verdict": "competitive",
+      "lineage": "A well-travelled passport",
+      "palette": ["#1c1c1a", "#f5f2ec", "#a98252"],
+      "materials": ["security-paper pages", "entry stamps"],
+      "case": "Strong for diaspora donors and international faculty stamps; weaker at explaining the building. Waits in the re-roll pool.",
+      "risk": "Can read as a travel theme rather than a training centre.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-well-traveled-passport-hero.webp"
+    },
+    {"id": "challenger-split-flap", "kind": "challenger", "catalogId": "signals-instruments-split-flap-concourse", "label": "Split-flap board", "verdict": "declined", "palette": ["#111", "#fff", "#f5a623"], "materials": ["flap cells"], "case": "Fits a course timetable, not a donor appeal.", "kept": "Course dates as fixed-column rows ranked by date."},
+    {"id": "challenger-film-bloom", "kind": "challenger", "catalogId": "cinema-cinematography-editing-hand-processed-film-bloom", "label": "16mm film", "verdict": "declined", "palette": ["#111", "#9a9a9a", "#e0782b"], "materials": ["emulsion", "light leak"], "case": "Distorting real course photos harms trust.", "kept": "Photographs as one continuous numbered strip."},
+    {"id": "challenger-ascii", "kind": "challenger", "catalogId": "medium-native-ascii-live-scene-render", "label": "ASCII render", "verdict": "declined", "palette": ["#000", "#3f3"], "materials": ["glyph grid"], "case": "No audience identification; unreadable in Armenian.", "kept": "One strict grid as the whole composition."}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "Սովորական բարեգործական կայք. մեծ լուսանկար, վերնագիր, կոճակ, քարտերի շարքեր։",
+    "palette": ["#f5f2ec", "#fcfbf8", "#1c1c1a", "#a98252"],
+    "materials": ["clean grid", "photography"],
+    "viewport": "Photo hero with headline and two buttons, then rows of cards.",
+    "risk": "This is what you have now."
+  }
+}

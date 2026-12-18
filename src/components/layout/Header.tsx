@@ -30,10 +30,8 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300",
-        scrolled
-          ? "border-line/60 bg-paper/92 shadow-header"
-          : "border-line/70 bg-canvas/90",
+        "sticky top-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color] duration-300",
+        scrolled ? "border-line/80 bg-paper/80" : "border-transparent bg-canvas/70",
       )}
     >
       <Container width="wide" className="flex h-(--header-h) items-center gap-3 sm:gap-4 xl:gap-6">

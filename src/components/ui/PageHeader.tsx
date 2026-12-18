@@ -3,16 +3,16 @@ import { Container } from "@/components/ui/Container";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 
 /**
- * The opening block for every inner page, so each one answers "where am I"
- * the same way: breadcrumbs, then the title.
+ * The opening block for every inner page (redesign v2). The page's name sits
+ * large on the stone ground under the translucent header, the way the home
+ * page opens: breadcrumbs, eyebrow and a large title on the left, the
+ * intro on the right.
  *
- * - Without an `aside`, the intro sits lower and to the right on desktop — an
- *   editorial asymmetry rather than a centred banner.
- * - With an `aside` (a facts panel, a status card), the intro moves under the
- *   title and the aside takes the right column.
+ * Everything built for a light ground — status badges (`meta`), buttons
+ * (`actions`) and a facts panel (`aside`) — sits on the page's own ground
+ * directly under the band.
  *
- * `meta` is a row above the title (status badges, a date); `actions` sits
- * under the intro.
+ * `tone` is kept for compatibility; the band is the same on every page.
  */
 export async function PageHeader({
   breadcrumbs,
@@ -22,7 +22,6 @@ export async function PageHeader({
   intro,
   actions,
   aside,
-  tone = "canvas",
   className,
 }: {
   breadcrumbs?: Crumb[];
@@ -35,46 +34,47 @@ export async function PageHeader({
   tone?: "canvas" | "paper";
   className?: string;
 }) {
-  const introBeside = Boolean(intro) && !aside;
+  const hasBelow = Boolean(meta || actions || aside);
 
   return (
-    <header
-      className={cn(
-        "pb-12 md:pb-16",
-        breadcrumbs ? "pt-4 md:pt-6" : "pt-12 md:pt-20",
-        tone === "canvas" ? "bg-canvas" : "bg-paper",
-        className,
-      )}
-    >
-      <Container width="wide">
-        {breadcrumbs ? <Breadcrumbs items={breadcrumbs} /> : null}
-        <div
-          className={cn(
-            "grid gap-8 lg:grid-cols-12 lg:gap-10",
-            breadcrumbs && "mt-6 md:mt-10",
-          )}
+    <header className={cn("bg-canvas", hasBelow ? "pb-12 md:pb-16" : "", className)}>
+      <div className="bg-canvas">
+        <Container
+          width="wide"
+          className="pb-12 pt-5 md:pb-16 md:pt-7"
         >
-          <div className="lg:col-span-7">
-            {eyebrow ? <p className="t-eyebrow mb-5 text-muted">{eyebrow}</p> : null}
-            {meta ? <div className="mb-5 flex flex-wrap items-center gap-2">{meta}</div> : null}
-            <h1 className="t-display text-balance text-ink">{title}</h1>
-            {intro && !introBeside ? (
-              <p className="t-lead mt-6 max-w-(--measure) text-muted">{intro}</p>
+          {breadcrumbs ? (
+            <Breadcrumbs
+              items={breadcrumbs}
+              className="text-muted"
+            />
+          ) : null}
+          <div className={cn("grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12", breadcrumbs ? "mt-8 md:mt-14" : "mt-6 md:mt-12")}>
+            <div className="lg:col-span-7">
+              {eyebrow ? <p className="t-label mb-5 text-accent-ink">{eyebrow}</p> : null}
+              <h1 className="t-display text-balance text-ink">{title}</h1>
+            </div>
+            {intro ? (
+              <div className={cn("lg:col-span-5", Boolean(aside) && "lg:hidden")}>
+                <p className="t-lead text-muted">{intro}</p>
+              </div>
             ) : null}
-            {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
           </div>
-          {introBeside ? (
-            <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
-              <p className="t-lead text-muted">{intro}</p>
-            </div>
-          ) : null}
+        </Container>
+      </div>
+
+      {hasBelow ? (
+        <Container width="wide" className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className={cn("pt-8 md:pt-10", aside ? "lg:col-span-7" : "lg:col-span-12")}>
+            {intro && aside ? <p className="t-lead hidden max-w-(--measure) text-muted lg:block">{intro}</p> : null}
+            {meta ? <div className={cn("flex flex-wrap items-center gap-2", Boolean(intro && aside) && "lg:mt-6")}>{meta}</div> : null}
+            {actions ? <div className={cn("flex flex-wrap gap-3", Boolean(meta || (intro && aside)) && "mt-6")}>{actions}</div> : null}
+          </div>
           {aside ? (
-            <div className="lg:col-span-5 lg:col-start-8 lg:self-end xl:col-span-4 xl:col-start-9">
-              {aside}
-            </div>
+            <div className="pt-8 md:pt-10 lg:col-span-5 lg:col-start-8 xl:col-span-4 xl:col-start-9">{aside}</div>
           ) : null}
-        </div>
-      </Container>
+        </Container>
+      ) : null}
     </header>
   );
 }

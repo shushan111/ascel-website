@@ -30,9 +30,9 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "min-h-10 px-4 text-[0.9375rem]",
-  md: "min-h-12 px-5.5 text-[0.96875rem]",
-  lg: "min-h-14 px-7 text-[1rem]",
+  sm: "min-h-10 px-4.5 text-[0.9375rem]",
+  md: "min-h-12 px-6 text-[0.96875rem]",
+  lg: "min-h-14 px-8 text-[1.0625rem]",
 };
 
 /**
@@ -47,8 +47,8 @@ export function buttonClassName(
   size: ButtonSize = "md",
 ) {
   return cn(
-    "group/btn inline-flex select-none items-center justify-center gap-2 rounded-sm text-center font-medium tracking-[0.005em]",
-    "transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out active:translate-y-px",
+    "group/btn inline-flex select-none items-center justify-center gap-2 rounded-full text-center font-semibold tracking-[0.005em]",
+    "transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-out active:scale-[0.98]",
     "disabled:pointer-events-none disabled:opacity-55 aria-busy:pointer-events-none aria-busy:opacity-80",
     "[&_.btn-arrow]:transition-transform [&_.btn-arrow]:duration-200 hover:[&_.btn-arrow]:translate-x-0.5",
     sizes[size],
