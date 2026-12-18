@@ -1,0 +1,16 @@
+{
+  "node": {
+    "40544c375e8c37f4b3ec35d8b12d8f31533027e74c": {
+      "workers": {
+        "app/[locale]/donate/page": {
+          "moduleId": 423252,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "exportedName": "startDonation",
+      "filename": "src/app/[locale]/donate/actions.ts"
+    }
+  },
+  "edge": {}
+}

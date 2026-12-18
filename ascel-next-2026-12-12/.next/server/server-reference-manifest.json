@@ -1,0 +1,28 @@
+{
+  "node": {
+    "609f4332388e3be1fcb0ca1d838ad2abda30d6287f": {
+      "workers": {
+        "app/[locale]/contact/page": {
+          "moduleId": 207572,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "filename": "src/app/[locale]/contact/actions.ts",
+      "exportedName": "submitContact"
+    },
+    "40544c375e8c37f4b3ec35d8b12d8f31533027e74c": {
+      "workers": {
+        "app/[locale]/donate/page": {
+          "moduleId": 423252,
+          "async": false,
+          "codeHash": null
+        }
+      },
+      "filename": "src/app/[locale]/donate/actions.ts",
+      "exportedName": "startDonation"
+    }
+  },
+  "edge": {},
+  "encryptionKey": "Ujj/dofB2nQzysDFWN9AV4Z0GWwBx+3WtuVNDoWzOao="
+}
